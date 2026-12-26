@@ -1,5 +1,76 @@
 # Changelog
 
+## [0.25.0](https://github.com/mosjin/recast/compare/v0.24.7...v0.25.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* ship ES2022 instead of ES5 ([#1528](https://github.com/mosjin/recast/issues/1528))
+* `Options.inputSourceMap` no longer accepts a string in TypeScript. Pass the parsed source map object, e.g. `JSON.parse(map)`.
+
+### Features
+
+* ship ES2022 instead of ES5 ([#1528](https://github.com/mosjin/recast/issues/1528)) ([51f4914](https://github.com/mosjin/recast/commit/51f49145c9b71fa9f88aae5035aed9a0e3178ada))
+
+
+### Bug Fixes
+
+* accept a source map object for `inputSourceMap` ([#1532](https://github.com/mosjin/recast/issues/1532)) ([0e6d584](https://github.com/mosjin/recast/commit/0e6d58419587a03ee0364be63a8de22b5ee14a9c))
+* **comments:** attach comments before parentheses to the node inside them ([#1534](https://github.com/mosjin/recast/issues/1534)) ([71d4b6d](https://github.com/mosjin/recast/commit/71d4b6d742d74ed320355e709a6000c5b8a894c2))
+* **comments:** keep comments inside empty parentheses ([#1510](https://github.com/mosjin/recast/issues/1510)) ([b5d81f4](https://github.com/mosjin/recast/commit/b5d81f4a97b7abad0d7894b3a7a3060f7396ef3e))
+* **comments:** keep line comments out of the head of type declarations ([#1513](https://github.com/mosjin/recast/issues/1513)) ([b6c99d0](https://github.com/mosjin/recast/commit/b6c99d00fd1ba2aefbf95ec6d521e962144c3582))
+* declare Acorn as an optional peer dependency ([#1490](https://github.com/mosjin/recast/issues/1490)) ([9dcfaf4](https://github.com/mosjin/recast/commit/9dcfaf4f81e4cab048ca953580c47c351a8f6b0d))
+* don't parenthesize comments on object destructuring assignments ([#1129](https://github.com/mosjin/recast/issues/1129)) ([1947cde](https://github.com/mosjin/recast/commit/1947cde07915d7f699faa8a7508d02aaebadcdca))
+* don't stack source indentation before JSX closing tags ([#1454](https://github.com/mosjin/recast/issues/1454)) ([96747ce](https://github.com/mosjin/recast/commit/96747cec11fc44c02b149f1e7412ab2faecb8b6f))
+* keep strings with line continuations when reindenting ([#1514](https://github.com/mosjin/recast/issues/1514)) ([a8176aa](https://github.com/mosjin/recast/commit/a8176aa00c8cae5b473549f2198a84c0235ef0f4))
+* keep tabs at the start of lines in template literals ([#1526](https://github.com/mosjin/recast/issues/1526)) ([94fdc3b](https://github.com/mosjin/recast/commit/94fdc3bd9103634e4b245f606efbeb48ca19d0cc))
+* keep the alias of export specifiers with two string names ([#1498](https://github.com/mosjin/recast/issues/1498)) ([b6961be](https://github.com/mosjin/recast/commit/b6961be1a19ccf319e2e5dbc5598e9384da48dd0))
+* parenthesize ?? when it is combined with || or && ([202d1b7](https://github.com/mosjin/recast/commit/202d1b74061154126234964e2c5205cf0f413931))
+* parenthesize `??` when it is combined with `||` or `&&` ([ed67bcf](https://github.com/mosjin/recast/commit/ed67bcfcd1f3c009b2836751038ba0ce4fd88818))
+* **parser:** use the tokens that Acorn reports through onToken ([#1515](https://github.com/mosjin/recast/issues/1515)) ([71d0add](https://github.com/mosjin/recast/commit/71d0addfe6f2e77a7be210e3ba0509226d89844d)), refs [#834](https://github.com/mosjin/recast/issues/834)
+* **patcher:** don't add spaces inside template literals ([#1499](https://github.com/mosjin/recast/issues/1499)) ([f9a7d97](https://github.com/mosjin/recast/commit/f9a7d97cfd3ddf61137cca54ccfd2312b6eb1a3d)), refs [#611](https://github.com/mosjin/recast/issues/611)
+* **patcher:** don't fail when a comment next to a reprinted node was edited ([#1524](https://github.com/mosjin/recast/issues/1524)) ([57c2020](https://github.com/mosjin/recast/commit/57c202054f4cd24f2c2b8ce26c5a480b2db12887))
+* **patcher:** keep a space between a reprinted node and an adjacent + or - ([#1480](https://github.com/mosjin/recast/issues/1480)) ([3b9d486](https://github.com/mosjin/recast/commit/3b9d48676b1138d2f1ab4173de9296a618c8bc82))
+* preserve dangling comments when reprinting containers ([#1450](https://github.com/mosjin/recast/issues/1450)) ([f993267](https://github.com/mosjin/recast/commit/f99326787f7959c8ce497dca324fe8c0c2c0a054))
+* preserve function and class expressions in concise arrow bodies ([#1501](https://github.com/mosjin/recast/issues/1501)) ([4474c9c](https://github.com/mosjin/recast/commit/4474c9cd52b89fcb1897e121ecaa026b40c8540f))
+* preserve import alias changes when reprinting ([3ebb7af](https://github.com/mosjin/recast/commit/3ebb7af4112164b705dcfd384fff8139f8b6527b))
+* preserve multiline template values when reprinting changed blocks ([#1449](https://github.com/mosjin/recast/issues/1449)) ([813e822](https://github.com/mosjin/recast/commit/813e8221136a8b93ddbf364639288c7bc12bb70d))
+* preserve newlines after interpreter directives ([#1470](https://github.com/mosjin/recast/issues/1470)) ([ea122b1](https://github.com/mosjin/recast/commit/ea122b16c3bbdb10f99342b533c72c3e8f2e3ac5))
+* print newline after "&lt;" when first type parameter has a leading line comment ([#1453](https://github.com/mosjin/recast/issues/1453)) ([9535a21](https://github.com/mosjin/recast/commit/9535a218e358cc6f2bcab605e39ffb59e38bfa3a))
+* **printer:** don't parenthesize await where a unary expression is allowed ([#1503](https://github.com/mosjin/recast/issues/1503)) ([ec393f1](https://github.com/mosjin/recast/commit/ec393f1fe9c57f7294d83e6e6689d541aeb1ba98))
+* **printer:** keep a space between nested + and - unary operators ([#1479](https://github.com/mosjin/recast/issues/1479)) ([d59ae07](https://github.com/mosjin/recast/commit/d59ae0781de5b9e48d4d06537da6468302ef6c9a))
+* **printer:** keep catch and finally out of a comment after try ([#1512](https://github.com/mosjin/recast/issues/1512)) ([e90931c](https://github.com/mosjin/recast/commit/e90931cbba2cba8fd1d78c33ccaae9908dff25bd))
+* **printer:** keep comments in empty JSX expressions ([#1518](https://github.com/mosjin/recast/issues/1518)) ([4aed711](https://github.com/mosjin/recast/commit/4aed711398ca525b8ba737a4db8e72db55649130))
+* **printer:** keep import attributes stored in `attributes` ([#1505](https://github.com/mosjin/recast/issues/1505)) ([bc07d52](https://github.com/mosjin/recast/commit/bc07d5204882a05ef1b5b7bf69be7745a40409dd))
+* **printer:** keep single-line blocks beside control clauses ([#1495](https://github.com/mosjin/recast/issues/1495)) ([c66ca9c](https://github.com/mosjin/recast/commit/c66ca9c07a37541ab6b15a19cc925df5745ac748))
+* **printer:** keep source mappings and tabs in index signature parameters ([#1531](https://github.com/mosjin/recast/issues/1531)) ([68c3ee0](https://github.com/mosjin/recast/commit/68c3ee0f817b9e4c6b3d65d279d57ade75009703))
+* **printer:** keep statements from different places on separate lines ([#1522](https://github.com/mosjin/recast/issues/1522)) ([03682e9](https://github.com/mosjin/recast/commit/03682e92ed62f3fc750da83db47d26940c414f78))
+* **printer:** keep the ! of definite variable declarations ([#1511](https://github.com/mosjin/recast/issues/1511)) ([1e61c94](https://github.com/mosjin/recast/commit/1e61c94599e6a9e0928a5a7f63522cc4475591f5))
+* **printer:** keep the as clause of mapped types ([#1504](https://github.com/mosjin/recast/issues/1504)) ([3375d4e](https://github.com/mosjin/recast/commit/3375d4e019b4c8111ff7672ef7bf507d7e3d9f53))
+* **printer:** keep the dots in dotted namespace names ([#1536](https://github.com/mosjin/recast/issues/1536)) ([34dd597](https://github.com/mosjin/recast/commit/34dd5974ec51223adb5cf762589ee869bbdd8f33))
+* **printer:** keep the key of renamed shorthand properties ([#1516](https://github.com/mosjin/recast/issues/1516)) ([829bdfa](https://github.com/mosjin/recast/commit/829bdfa556de11c11bd8c1f9e272e5590e9fb7ca))
+* **printer:** parenthesize a superclass that is not a left-hand-side expression ([#1485](https://github.com/mosjin/recast/issues/1485)) ([7c03018](https://github.com/mosjin/recast/commit/7c030181219c9bce96bef0411d7fdd5c0bffad09))
+* **printer:** parenthesize arrow function parameters that need it ([#1508](https://github.com/mosjin/recast/issues/1508)) ([98100d0](https://github.com/mosjin/recast/commit/98100d0597e92998554068e7be16e4b635c91edf))
+* **printer:** parenthesize arrow functions in unary operands and conditional tests ([#1494](https://github.com/mosjin/recast/issues/1494)) ([cfe7c4e](https://github.com/mosjin/recast/commit/cfe7c4e7fc346da642a1bcda3761c8e5bb1c11de))
+* **printer:** parenthesize lower-precedence operands of as, satisfies, ! and &lt;T&gt; assertions ([#1496](https://github.com/mosjin/recast/issues/1496)) ([5875901](https://github.com/mosjin/recast/commit/5875901c86e1ba6f64916a8a6c8e7a6dc917cd32))
+* **printer:** parenthesize lower-precedence operands of await ([#1493](https://github.com/mosjin/recast/issues/1493)) ([dd5fef4](https://github.com/mosjin/recast/commit/dd5fef46e9238683b68aac420b7a8d65ed140515))
+* **printer:** parenthesize unary expressions that are called ([#1520](https://github.com/mosjin/recast/issues/1520)) ([a89aeca](https://github.com/mosjin/recast/commit/a89aeca3a2f554bc3c659bbc39509766362a6a78))
+* **printer:** preserve parentheses around lower-precedence constructors ([#1491](https://github.com/mosjin/recast/issues/1491)) ([38925a9](https://github.com/mosjin/recast/commit/38925a92f404770c7ae26f9bab01c4680330c4a3))
+* **printer:** preserve significant JSX whitespace around expressions when reprinting elements ([ea0e976](https://github.com/mosjin/recast/commit/ea0e97676b15de6e8ef3dd65ec1aabb6f0a0dff2))
+* **printer:** preserve significant JSX whitespace around expressions when reprinting elements ([acb8883](https://github.com/mosjin/recast/commit/acb88837bfd4dd62c8df1b462b79e92a180b1234))
+* **printer:** print all modifiers of class members ([#1509](https://github.com/mosjin/recast/issues/1509)) ([cd3feb8](https://github.com/mosjin/recast/commit/cd3feb8883c7000162b7e70ad251105e07ca8b08))
+* **printer:** print Flow type arguments stored in `typeArguments` ([#1527](https://github.com/mosjin/recast/issues/1527)) ([1504e18](https://github.com/mosjin/recast/commit/1504e18ac4502f28d60dca927bf45978792f7969))
+* reprint import specifiers when alias syntax changes ([2ea5abb](https://github.com/mosjin/recast/commit/2ea5abb09d4ba054078cccc45241cda5232e1f26))
+* reprint nodes whose children share source ranges ([647f792](https://github.com/mosjin/recast/commit/647f792163bc0baf7bd459ef2cf44d638aba0908))
+* respect the ecmaVersion option instead of hardcoding ES6 ([a8c182a](https://github.com/mosjin/recast/commit/a8c182a0c9285daa735ff02637efc0430571d1f6))
+* respect the ecmaVersion option instead of hardcoding ES6 ([cc71e00](https://github.com/mosjin/recast/commit/cc71e00cd8142a1801ae4c6d46f989977c78231f))
+* trim template literal quasis in default exports ([#1469](https://github.com/mosjin/recast/issues/1469)) ([502553e](https://github.com/mosjin/recast/commit/502553e97a32b2a7986692311b3d90de7e38104f))
+
+
+### Performance Improvements
+
+* **patcher:** speed up findChildReprints ([#1468](https://github.com/mosjin/recast/issues/1468)) ([c593816](https://github.com/mosjin/recast/commit/c59381666d4869ca2a81731a43368fa314c35c6d))
+
 ## [0.24.7](https://github.com/benjamn/recast/compare/v0.24.6...v0.24.7) (2026-12-25)
 
 
